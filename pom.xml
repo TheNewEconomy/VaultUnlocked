@@ -11,13 +11,13 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<bukkitVersion>1.10-R0.1-SNAPSHOT</bukkitVersion>
 		<mainClass>${project.groupId}.${project.artifactId}</mainClass>
-		<api.version>2.20</api.version>
+		<api.version>2.21</api.version>
 	</properties>
 
 	<!-- Project information -->
 	<groupId>net.milkbowl.vault</groupId>
 	<artifactId>VaultUnlockedProject</artifactId>
-	<version>2.20.3</version>
+	<version>2.21.0</version>
 	<name>VaultUnlockedProject</name>
 	<url>https://dev.bukkit.org/projects/vault</url>
 	<description>VaultUnlocked is a Chat, Permissions &amp; Economy API to allow plugins to more easily hook into these systems without needing to hook each individual system themselves.</description>

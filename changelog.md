@@ -186,3 +186,5 @@ If a currency contains spaces or symbols, encode them:
 
 ## 2.20.3
 - Added support for 26.3
+
+## 2.21.0

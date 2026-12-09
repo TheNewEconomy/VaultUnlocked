@@ -19,6 +19,8 @@ import net.milkbowl.vault.chat.Chat;
 import net.milkbowl.vault.economy.Economy;
 import net.milkbowl.vault.papi.EconomyPlaceholders;
 import net.milkbowl.vault.permission.Permission;
+import net.milkbowl.vault2.protection.ClaimUnlocked;
+import net.milkbowl.vault2.protection.ProtectionUnlocked;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
@@ -305,6 +307,14 @@ public class Vault extends JavaPlugin {
             registeredModernChats.append(chat.getProvider().getName());
         }
 
+        final StringBuilder registeredProtections = new StringBuilder();
+        final Collection<RegisteredServiceProvider<ProtectionUnlocked>> protections = this.getServer().getServicesManager().getRegistrations(ProtectionUnlocked.class);
+        for (final RegisteredServiceProvider<ProtectionUnlocked> protection : protections) {
+
+            if(registeredProtections.length() > 0) registeredProtections.append(", ");
+            registeredProtections.append(protection.getProvider().getName());
+        }
+
         // Get Economy & Permission primary Services
         Economy econ = null;
         final RegisteredServiceProvider<Economy> rsp = getServer().getServicesManager().getRegistration(Economy.class);
@@ -345,6 +355,12 @@ public class Vault extends JavaPlugin {
             chat2 = rspc2.getProvider();
         }
 
+        ProtectionUnlocked protection = null;
+        final RegisteredServiceProvider<ProtectionUnlocked> rsppr = getServer().getServicesManager().getRegistration(ProtectionUnlocked.class);
+        if (rsppr != null) {
+            protection = rsppr.getProvider();
+        }
+
         // Send user some info!
         sender.sendMessage(String.format("[%s] Vault v%s Information", getDescription().getName(), getDescription().getVersion()));
         sender.sendMessage(String.format("[%s] Economy Legacy: %s%s", getDescription().getName(), (econ == null)? "None" : econ.getName(), (registeredEcons.length() == 0)? "" : " [" + registeredEcons + "]"));
@@ -352,7 +368,8 @@ public class Vault extends JavaPlugin {
         sender.sendMessage(String.format("[%s] Permission Legacy: %s%s", getDescription().getName(), (perm == null)? "None" : perm.getName(), (registeredPerms.length() == 0)? "" : " [" + registeredPerms + "]"));
         sender.sendMessage(String.format("[%s] Permission Modern: %s%s", getDescription().getName(), (perm2 == null)? "None" : perm2.getName(), (registeredModernPerms.length() == 0)? "" : " [" + registeredModernPerms + "]"));
         sender.sendMessage(String.format("[%s] Chat Legacy: %s%s", getDescription().getName(), (chat == null)? "None" : chat.getName(), (registeredChats.length() == 0)? "" : " [" + registeredChats + "]"));
-        sender.sendMessage(String.format("[%s] Chat Modern: %s%s", getDescription().getName(), (chat2 == null)? "None" : chat2.getName(), (registeredModernChats.length() == 0)? "" : " [" + registeredChats + "]"));
+        sender.sendMessage(String.format("[%s] Chat Modern: %s%s", getDescription().getName(), (chat2 == null)? "None" : chat2.getName(), (registeredModernChats.length() == 0)? "" : " [" + registeredModernChats + "]"));
+        sender.sendMessage(String.format("[%s] Protection: %s%s", getDescription().getName(), (protection == null)? "None" : protection.getName(), (registeredProtections.length() == 0)? "" : " [" + registeredProtections + "]"));
     }
 
     public Optional<net.milkbowl.vault2.economy.Economy> modernProvider() {
