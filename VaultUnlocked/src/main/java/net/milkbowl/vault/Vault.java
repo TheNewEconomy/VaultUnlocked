@@ -75,6 +75,8 @@ public class Vault extends JavaPlugin {
 
     @Override
     public void onDisable() {
+
+        fastStats.shutdown();
         // Remove all Service Registrations
         getServer().getServicesManager().unregisterAll(this);
         if (asyncTaskTimer != null) {
@@ -101,6 +103,9 @@ public class Vault extends JavaPlugin {
         // Load up the Plugin metrics
         final Metrics metrics = new Metrics(this, 22252);
         findCustomData(metrics);
+
+
+        fastStats.ready();
 
         if(Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
 
